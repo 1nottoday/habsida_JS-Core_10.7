@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "TTLakes";
+  src: url("./font/TTLakes-ExtraLight.ttf");
+  font-weight: normal;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "TTLakes";
+  background-color: #F8F8F8;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;  
+  background: #78797a;
+}
+
+.search-page {
+  width: 100%;
+  max-width: 720px;
+  background: #d1d5db;          
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+}
+.search-box {
+  width: 100%;        
+}
+.search-box input {
+  width: 100%;
+  border: 2px solid #9ca3af;
+  border-radius: 0;             
+  background: #ffffff;          
+  font-size: 18px;
+  padding: 18px 20px;
+  color: #1a1a2e;
+  outline: none;                
+}
+.table-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 2px solid #000;
+  background: #ad49fa;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 14px 20px;
+  border-bottom: 2px solid #000;
+  font-size: 18px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.remove {
+  border: none;
+  background: none;
+  font-size: 40px;
+  color: red;
+  cursor: pointer;
+}

@@ -1,6 +1,6 @@
 const list = document.getElementById("list")
 const input = document.getElementById("search");
-
+const variants = document.getElementById("variants");
 
 function debounce(fn, delay) {
   let timerId;
@@ -12,13 +12,13 @@ function debounce(fn, delay) {
   };
 }
 
+
+
 function searchRepositories(query) {
   console.log("Ищем:", query);
 }
 
-function handleSearch(event) {
-    console.log('Запрос:', event.target.value);
-}
+
 
 fetch("https://api.github.com/search/repositories?q=Q&per_page=5")
   .then((response) => response.json())
@@ -30,21 +30,26 @@ fetch("https://api.github.com/search/repositories?q=Q&per_page=5")
   .catch((error) => console.error("Ошибка:", error));
 
 
-const searchInput = document.getElementById("search");
+  
 
-   searchInput.addEventListener("input", (e) => {
-      const query = e.target.value;
-      console.log("Поиск:", query);
-     });
+const debouncedSearch = debounce((query) => {
+  searchRepositories(query);
+}, 300);
 
-const removeID = removeInfo.addEventListener("remove", (e) => {
-      const query = e.target.value;
-      console.log("Удалить:", query);
-    });
+input.addEventListener("input", (e) => {
+  const query = e.target.value;
+  if (query === "") {
+    variants.innerHTML = "";
+    return;
+  }
+  debouncedSearch(query);
+});
 
 
-const debouncedSearch = debounce((e) => {
-   searchRepositories(e.target.value);
-   }, 300);
+list.addEventListener("click", (e) => {
+  if (e.target.classList.contains("remove")) {
+    const info = e.target.closest(".info");
 
-   searchInput.addEventListener("input", debouncedSearch);
+    info.remove();
+  }
+});

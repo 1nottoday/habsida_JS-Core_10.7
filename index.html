@@ -5,61 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title></title>
-    
 </head>
 <body>
-      <div class="search-page">
+    <div class="search-page">
         <div class="search-box">
-           <input id="search" type="text">
+            <input id="search" type="text" autocomplete="off">
+            <ul id="variants" class="variants"></ul>
         </div>
-      </div>
-   <div id="list">
-      <div class="Search-data">
-         <div class="info">
-            <div class="cell-data">
-               Name: 123<br>
-               Owner: 123<br>
-               Stars: 123
-            </div>
-            <div class="col-act">
-               <button id="removeInfo" class="remove" type="button" aria-label="Удалить">✕</button>
-            </div>
-         </div>
+    </div>
 
-         <div class="info">
-            <div class="cell-data">
-               Name: 123<br>
-               Owner: 123<br>
-               Stars: 123
-            </div>
-            <div class="col-act">
-               <button class="remove" type="button" aria-label="Удалить">✕</button>
-            </div>
-         </div>
+    <div id="list">
+        <div class="Search-data"></div>
+    </div>
 
-         <div class="info">
-            <div class="cell-data">
-               Name: 123<br>
-               Owner: 123<br>
-               Stars: 123
-            </div>
-            <div class="col-act">
-               <button class="remove" type="button" aria-label="Удалить">✕</button>
-            </div>
-         </div>
-
-         <div class="info">
-            <div class="cell-data">
-               Name: 123<br>
-               Owner: 123<br>
-               Stars: 123
-            </div>
-            <div class="col-act">
-               <button class="remove" type="button" aria-label="Удалить">✕</button>
-            </div>
-         </div>
-      </div>
-   </div>
-   <script src="index.js"></script>
+    <script src="index.js"></script>
 </body>
-</html>  
+</html>
